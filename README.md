@@ -1,12 +1,12 @@
 # BlareClock - My XIAO ESP32-C3 Desk Alarm Clock with 2.25" ST7789 TFT & DS3231 RTC
 
-**Try the Live Interactive Clock & Hardware Inspector:** [https://aariv.me/blare-clock/](https://aariv.me/blare-clock/)
+**Try the Live Interactive Clock & Hardware Inspector:** [https://aariv.xyz/blare-clock/](https://aariv.xyz/blare-clock/)
 
 ![BlareClock Interactive Simulator and Hardware Inspector](screenshot.png)
 
 I designed and built **BlareClock** for the Hack Club Stardance **BLARE** alarm clock mission. It is a dedicated hardware desk alarm clock powered by a **Seeed Studio XIAO ESP32-C3**, a wide-aspect **2.25" ST7789 SPI TFT bar display (284x76 IPS)**, a **DS3231 temperature-compensated I2C real-time clock (TCXO)** with CR2032 coin-cell backup, a **12mm 85dB passive piezo buzzer**, and **four front-facing Omron tactile push buttons**.
 
-In addition to the complete KiCad 8 schematic, 2-layer carrier PCB (`92.0mm x 54.0mm`), JLCPCB Gerber archive, 15-degree angled OpenSCAD desk enclosure STLs, and ESP32-C3 Arduino firmware, I also built an interactive browser simulator at [https://aariv.me/blare-clock/](https://aariv.me/blare-clock/) where you can test the live 284x76 IPS clock UI, set alarms, trigger the 85dB piezo wake-up melody via Web Audio, inspect the 2-layer PCB traces, and orbit the 3D exploded CAD housing.
+In addition to the complete KiCad 8 schematic, 2-layer carrier PCB (`92.0mm x 54.0mm`), JLCPCB Gerber archive, 15-degree angled OpenSCAD desk enclosure STLs, and ESP32-C3 Arduino firmware, I also built an interactive browser simulator at [https://aariv.xyz/blare-clock/](https://aariv.xyz/blare-clock/) where you can test the live 284x76 IPS clock UI, set alarms, trigger the 85dB piezo wake-up melody via Web Audio, inspect the 2-layer PCB traces, and orbit the 3D exploded CAD housing.
 
 
 ## Why I Built This
@@ -73,7 +73,7 @@ I structured the ESP32-C3 firmware around a deterministic 5-state controller:
 
 ## Repository Structure & How to Explore It
 
-- **Interactive Browser Simulator**: Open [https://aariv.me/blare-clock/](https://aariv.me/blare-clock/) (or open `index.html` locally) to use the live 2.25" ST7789 clock, press `ALARM SET`, `PLUS +`, `MINUS -`, `SNOOZE`, or `TRIGGER 85dB PIEZO ALARM`, inspect the 2-layer PCB copper and silkscreen layers, and orbit the 3D CAD enclosure.
+- **Interactive Browser Simulator**: Open [https://aariv.xyz/blare-clock/](https://aariv.xyz/blare-clock/) (or open `index.html` locally) to use the live 2.25" ST7789 clock, press `ALARM SET`, `PLUS +`, `MINUS -`, `SNOOZE`, or `TRIGGER 85dB PIEZO ALARM`, inspect the 2-layer PCB copper and silkscreen layers, and orbit the 3D CAD enclosure.
 - **KiCad 8 Project & Gerbers**: Open `pcb/blare_clock.kicad_pro` in KiCad 8 to inspect `pcb/blare_clock.kicad_sch` and `pcb/blare_clock.kicad_pcb`. JLCPCB-ready Gerbers are archived at `pcb/gerbers/blare-clock-gerbers.zip`.
 - **3D Enclosure CAD**: Open `cad/blare_enclosure.scad` in OpenSCAD or slice `cad/front_bezel.stl`, `cad/rear_housing.stl`, and `cad/button_bar.stl`.
 - **ESP32-C3 Firmware**: Open `firmware/blare_clock.ino` in Arduino IDE / PlatformIO with `RTClib` and `Adafruit_ST7789` installed.
