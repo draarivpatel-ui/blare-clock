@@ -8,10 +8,14 @@ const html = readFileSync(join(root, "index.html"), "utf8");
 const firmware = readFileSync(join(root, "firmware", "blare_clock.ino"), "utf8");
 const scriptMatch = html.match(/<script>([\s\S]*)<\/script>\s*<\/body>/);
 
+// Social preview meta tags name absolute URLs for link unfurlers. The browser
+// never requests them, so they are left out of the external URL check.
+const socialMeta = /<meta (?:property="og:(?:url|image)"|name="twitter:image") content="[^"]*" \/>/g;
+
 test("simulator page is self-contained static HTML", () => {
   assert.match(html, /<html lang="en">/);
   assert.equal((html.match(/<h1\b/gi) || []).length, 1);
-  assert.doesNotMatch(html, /https?:\/\//);
+  assert.doesNotMatch(html.replace(socialMeta, ""), /https?:\/\//);
   assert.doesNotMatch(html, /<script\b[^>]*\bsrc=/i);
   assert.doesNotMatch(html, /<link\b/i);
 });
